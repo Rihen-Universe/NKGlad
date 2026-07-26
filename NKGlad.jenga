@@ -71,6 +71,12 @@ with project("NKGlad"):
             "src/gles2.c",
         ])
 
+    with filter("system:HarmonyOS"):
+        files([
+            "src/egl.c",
+            "src/gles2.c",
+        ])
+
     with filter("system:iOS"):
         files(["src/gles2.c"])
 
