@@ -74,5 +74,16 @@ with project("NKGlad"):
     with filter("system:iOS"):
         files(["src/gles2.c"])
 
+    # HarmonyOS : meme chargeur qu'Android, EGL et GLES etant tous deux presents
+    # dans le NDK OHOS. Sans ce bloc, `files` reste a sa valeur de base
+    # (include/**.h, zero .c) -> libNKGlad.a est VIDE sur cette plateforme, et
+    # tout projet qui demande -lNKGlad echoue au lien avec un « no such file »
+    # sur la bibliotheque elle-meme, ce qui n'oriente vers aucune cause.
+    with filter("system:HarmonyOS"):
+        files([
+            "src/egl.c",
+            "src/gles2.c",
+        ])
+
     with filter("system:Web"):
         files(["src/gles2.c"])
